@@ -122,9 +122,9 @@ label.chk{font-size:14px;display:flex;gap:6px;align-items:center;color:#e9cf9a !
   <div id="cards"></div>
   <div id="setup" class="panel">
     <label>Match to
-      <select id="matchlen"><option value="1">1 point</option><option value="3">3 points</option><option value="5" selected>5 points</option><option value="7">7 points</option><option value="11">11 points</option></select>
+      <select id="matchlen"><option value="1" selected>1 point</option><option value="3">3 points</option><option value="5">5 points</option><option value="7">7 points</option><option value="11">11 points</option></select>
     </label>
-    <label class="chk"><input type="checkbox" id="optNums" checked> Point numbers</label>
+    <label class="chk"><input type="checkbox" id="optNums"> Point numbers</label>
     <label class="chk"><input type="checkbox" id="optSound" checked> Sound</label>
     <button id="startBtn">Take a Seat</button>
   </div>
@@ -161,7 +161,7 @@ label.chk{font-size:14px;display:flex;gap:6px;align-items:center;color:#e9cf9a !
     <div class="row"><button id="undoBtn" class="alt small" disabled>Undo</button><button id="dblBtn" class="alt small" disabled>Double</button></div>
     <div class="divider"></div>
     <div class="row"><button id="newBtn" class="alt small">New Match</button><button id="resignBtn" class="alt small">Resign</button></div>
-    <label class="chk"><input type="checkbox" id="optNums2" checked> Point numbers</label>
+    <label class="chk"><input type="checkbox" id="optNums2"> Point numbers</label>
     <label class="chk"><input type="checkbox" id="optSound2" checked> Sound</label>
     <div class="divider"></div>
     <button id="logBtn" class="alt small">Match Log</button>
@@ -400,7 +400,7 @@ var PLAYERS=[
 // ================= state =================
 var S={opp:PLAYERS[0],matchLen:5,score:[0,0],cube:1,owner:0,crawford:false,crawfordDone:false,
   H:null,A:null,phase:'idle',dice:null,diceOwner:0,rem:[],used:[],turnStart:null,legalKeys:null,memo:null,
-  sel:-1,dests:null,anim:null,drag:null,nums:true,sound:true,busy:false,openDice:null,lastAiFinal:null};
+  sel:-1,dests:null,anim:null,drag:null,nums:false,sound:true,busy:false,openDice:null,lastAiFinal:null};
 // owner: 0 centered, 1 human, 2 AI
 
 var cv=document.getElementById('cv'),ctx=cv.getContext('2d');
