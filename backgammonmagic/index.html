@@ -936,7 +936,7 @@ $('signName').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.sto
 $('signClose').onclick=function(){ $('signPop').style.display='none'; };
 $('logBtn').onclick=openLog; $('logClose').onclick=function(){ $('logPop').style.display='none'; };
 $('logDl').onclick=downloadLog;
-$('logClear').onclick=function(){ var p=curPlayer(); if(p&&window.confirm('Clear the whole match log for '+loadDB().current+'? (Your won/lost records are kept.)')){ p.log=[]; saveDB(); openLog(); } };
+$('logClear').onclick=function(){ var p=curPlayer(); if(p&&window.confirm('Clear the whole match log for '+loadDB().current+'? This also resets all won/lost records to zero.')){ p.log=[]; p.records={}; saveDB(); openLog(); buildCards(); } };
 ['signPop','logPop'].forEach(function(id){ $(id).onclick=function(e){ if(e.target===this) this.style.display='none'; }; });
 function syncOpts(src){ S.nums=$(src==='a'?'optNums':'optNums2').checked; S.sound=$(src==='a'?'optSound':'optSound2').checked;
   $('optNums').checked=$('optNums2').checked=S.nums; $('optSound').checked=$('optSound2').checked=S.sound;
